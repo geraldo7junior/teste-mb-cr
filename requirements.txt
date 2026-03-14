@@ -1,0 +1,4 @@
+pymongo==4.8.0
+pandas==2.2.2
+python-dotenv==1.0.1
+dnspython==2.6.1

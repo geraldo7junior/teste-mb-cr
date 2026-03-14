@@ -1,0 +1,23 @@
+services:
+  - type: cron
+    name: produtos-analytics-cron
+    runtime: python
+    plan: starter
+    schedule: "0 * * * *"
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python sync_analitico.py"
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: TRANSACIONAL_DB
+        value: produtosdb
+      - key: TRANSACIONAL_COLLECTION
+        value: produtos
+      - key: ANALITICO_DB
+        value: produtos_analytics
+      - key: ANALITICO_COLLECTION
+        value: produtos_copia
+      - key: ANALITICO_RESULT_COLLECTION
+        value: analises_produtos
+      - key: ANALITICO_CONTROL_COLLECTION
+        value: controle_sync
